@@ -34,3 +34,8 @@
 
 **Code:** [Outage Management System](https://github.com/iakashmall/Outage-Management-System) · [Ask My Portfolio](https://github.com/iakashmall/ask-my-portfolio) · [DILLI·GRID](https://github.com/iakashmall/DILLI-GRID-Delhi-Electricity-Load-Forecasting) · [IEX Price Forecasting](https://github.com/iakashmall/iex-price-forecasting) · [PowerLoad Transformer](https://github.com/iakashmall/Transformer)
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="footer-dark.svg">
+  <img alt="Actual versus predicted load, and contact" src="footer-light.svg" width="100%">
+</picture>
+
