@@ -34,8 +34,9 @@ def fetch():
     langs = {}
     for r in u["repositories"]["nodes"]:
         if r["name"] in SKIP: continue
-        for ed in r["languages"]["edges"]:
-            n = ed["node"]["name"]; langs.setdefault(n, [0, ed["node"]["color"] or "#888888"])[0] += ed["size"]
+        if not r["languages"]["edges"]: continue
+        ed = r["languages"]["edges"][0]  # main language of each project
+        n = ed["node"]["name"]; langs.setdefault(n, [0, ed["node"]["color"] or "#888888"])[0] += 1
     repos = sum(1 for r in u["repositories"]["nodes"] if r["name"] not in SKIP)
     return dict(days=days, total=cal["totalContributions"], commits=cc["totalCommitContributions"],
                 prs=cc["totalPullRequestContributions"], repos=repos, langs=langs)
@@ -57,7 +58,7 @@ def activity(t, th, data):
                '.wave{animation:wv 6s ease-in-out 3s infinite}@keyframes wv{0%,30%,100%{transform:none;opacity:1}15%{transform:translateY(-4px);opacity:.65}}')
 
 def stats(t, th, data):
-    b = head(t, "stats", "last 12 months · public repos")
+    b = head(t, "stats", "last 12 months · main language per project")
     nums = [(f"{data['total']:,}", "contributions"), (f"{data['commits']:,}", "commits"), (f"{data['prs']:,}", "pull requests"), (str(data['repos']), "public projects")]
     for k, (n, c) in enumerate(nums):
         x = 20 + k * 203
@@ -68,7 +69,7 @@ def stats(t, th, data):
     lab = ''; lx = 20
     for k, (n, (sz, col)) in enumerate(L):
         w = W * sz / tot; b += f'<rect x="{x:.1f}" y="128" width="{w+.5:.1f}" height="12" fill="{col}"/>'; x += w
-        s = f"{n} {100*sz/tot:.0f}%"
+        s = f"{n} · {sz}"
         lab += d('u', 1.2 + k * .12, f'<circle cx="{lx+5}" cy="{163}" r="5" fill="{col}"/>' + tx(lx + 15, 167, s, 11.5, t['fg'])); lx += 15 + len(s) * 7.2 + 22
     b += '</g>' + lab
     return svg(186, t, b, "Stats: " + ", ".join(f"{n} {c}" for n, c in nums))
