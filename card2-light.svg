@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="412" height="140" viewBox="0 0 412 140" role="img" aria-label="Ask My Portfolio: LangChain · FAISS · Llama">
+<style>text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.p{animation:pop .9s cubic-bezier(.22,1,.36,1) backwards}.u{animation:up 1s cubic-bezier(.22,1,.36,1) backwards}.w{animation:flow 1.6s linear infinite}
+.tw{animation:tw 3.2s ease-in-out infinite}.f{animation:fl 3.5s ease-in-out infinite}.b{animation:bl 1s steps(1) infinite}.dot{animation:tw 1.8s ease-in-out infinite}
+@keyframes pop{0%{opacity:0;transform:translateY(-14px)}}@keyframes up{0%{opacity:0;transform:translateY(14px)}}@keyframes flow{to{stroke-dashoffset:-32}}
+@keyframes tw{50%{opacity:.7}}@keyframes fl{50%{transform:translateY(-4px)}}@keyframes bl{50%{opacity:0}}@keyframes run{to{stroke-dashoffset:-1060}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<g class="u" style="animation-delay:0.40s"><rect x="1" y="1" width="410" height="138" rx="10" fill="#fbf0f1" stroke="#e8cfd3"/><rect x="1" y="1" width="410" height="138" rx="10" fill="none" stroke="#8b1122" stroke-width="2" stroke-dasharray="60 1000" style="animation:run 5s linear 0.7s infinite"/><text x="18" y="30" font-size="15" fill="#2a1216" font-weight="700">Ask My Portfolio</text><text x="394" y="30" font-size="15" fill="#8b1122" text-anchor="end">↗</text><text x="18" y="54" font-size="12" fill="#7a5a61" >RAG assistant that answers</text><text x="18" y="71" font-size="12" fill="#7a5a61" >from my project docs and</text><text x="18" y="88" font-size="12" fill="#7a5a61" >cites its sources</text><text x="18" y="124" font-size="12.5" fill="#8b1122" font-weight="700">LangChain · FAISS · Llama</text></g></svg>
